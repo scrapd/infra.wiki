@@ -6,17 +6,46 @@ No major problems were detected with ScrAPD 3. However a deeper analysis reveale
 
 * https://github.com/scrapd/scrapd/issues/219
 
-The developer documentation contains some minor mistakes that should be fixed with the next patch update (i.e. 3.0.1)
+### Missing feature in the models
+
+The missing feature in the model could have easily been detected with a more comprehensive set of [unit tests for this function](https://github.com/scrapd/scrapd/blob/master/tests/core/test_model.py#L158-L166). 
+
+Potential actionable items:
+* Don't limit the tests to the obvious simple cases
+* Think a bit broader during the reviews
+* For big changes like that, make sure to have a design sessions with the co-maintainers/contributors. They may see things you don't.
+
+### Documentation
+
+The developer documentation contains some minor mistakes that should be fixed with the next patch update (i.e. 3.0.1).
+
+Potential actionable items:
+* Having more people proof reading the documentation.
 
 ## Data sets
 
+### Merger bug
+
 While the [migration process](https://github.com/scrapd/datasets/wiki/ScrAPD-2-to-3-migration) had been well defined and tested, at the end of the process, a [bug in the merger](https://github.com/scrapd/datasets/commit/fc5631a8418a8404df959d0bdf0f63b5e1aa070a) created invalid data sets.
+
+Potential actionable items:
+* Do not limit the validation to completion of the steps
+* Perform deeper data validation
+
+### Missing importer
 
 We forgot to update the [Socrata importer](https://github.com/scrapd/datasets/commit/eced64e64135ddd17867519b831c1c6cddfbce68), which cause archive view to render incorrectly.
 
+Potential actionable items:
+* The pipeline is complex. A full inventory of all the steps should have been created.
+
 ## ScrAPDviz
 
-When upgrading the dashboard to be able to consume the ScrAPD 3 format, a bunch of things slipped through:
+When upgrading the dashboard to be able to consume the ScrAPD 3 format, a bunch of things slipped through.
+
+The Potential actionable items apply all the problems listed bellow:
+* The testing was done only manually and should have been more thorough.
+* Automated test using snapshot, would have caught almost all this issues
 
 ### Home page
 
